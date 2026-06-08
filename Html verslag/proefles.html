@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proefles boeken - Gitaarlespraktijk Van Keeken</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .booking-page {
+            padding-bottom: 50px;
+        }
+        .booking-page-intro {
+            text-align: center;
+            margin-bottom: 28px;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .booking-page-intro p {
+            color: rgba(31,42,68,0.7);
+            line-height: 1.75;
+            margin-top: 10px;
+        }
+        .booking-hero {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            background: #faf9f6;
+        }
+        .booking-hero img {
+            display: block;
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .booking-panel {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+        .booking-calendar {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1100px;
+            width: 100%;
+        }
+        .calendar-month {
+            min-width: 320px;
+            background: var(--white);
+            border-radius: 28px;
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            border: 1px solid rgba(31,42,68,0.08);
+        }
+        .calendar-header {
+            padding: 22px 20px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        .weekday-row,
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            padding: 0 16px 18px;
+        }
+        .weekday-row span {
+            font-size: 0.78rem;
+            color: rgba(31,42,68,0.55);
+            text-align: center;
+            text-transform: lowercase;
+        }
+        .date-grid button {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: none;
+            border-radius: 14px;
+            background: transparent;
+            color: #333;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+        }
+        .date-grid button:hover {
+            background: rgba(230,126,34,0.1);
+        }
+        .date-grid button.selected {
+            background: var(--accent-orange);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(229,126,34,0.28);
+        }
+        .date-grid button.empty {
+            visibility: hidden;
+        }
+        .booking-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            max-width: 1100px;
+            margin: 28px auto 0;
+            width: 100%;
+            padding: 0 20px;
+        }
+        .booking-footer .secondary-action {
+            color: rgba(31,42,68,0.4);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .booking-footer .primary-button {
+            background: var(--primary-dark);
+            color: var(--white);
+            border: none;
+            border-radius: 18px;
+            padding: 16px 32px;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .booking-page .section-title {
+            margin-bottom: 18px;
+        }
+        @media (max-width: 860px) {
+            .booking-calendar {
+                gap: 16px;
+            }
+        }
+        @media (max-width: 760px) {
+            .booking-calendar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .calendar-month {
+                width: min(100%, 100%);
+            }
+            .booking-footer {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="index.html" class="site-title">Gitaarlespraktijk Van Keeken</a>
+            </div>
+            <div class="nav-right">
+                <nav class="nav-links">
+                    <a href="lessen.html">Lessen</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="over-mij.html">Over mij</a>
+                    <a href="prijzen.html">Prijzen</a>
+                </nav>
+                <div class="header-action">
+                    <a href="proefles.html" class="header-button">Boek proefles</a>
+                </div>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+    <section class="booking-hero">
+        <img src="afbeeldingen/31581601-retro-volk-gitaar-tokkelen-generatief-ai-foto.jpeg" alt="Gitaar" />
+    </section>
+    <section class="container booking-page">
+        <div class="booking-page-intro">
+            <h1 class="section-title">Kies een datum voor je proefles</h1>
+            <p>Bekijk steeds twee maanden. Klik op Volgende maand om verder te bladeren en kies een dag uit de kalender.</p>
+        </div>
+        <div class="booking-panel">
+            <div class="booking-calendar"></div>
+        </div>
+        <div class="booking-footer">
+            <button class="primary-button previous-month-button" type="button">Vorige maand</button>
+            <a href="#" class="secondary-action">Datum wissen</a>
+            <button class="primary-button next-month-button" type="button">Volgende maand</button>
+        </div>
+    </section>
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const calendarContainer = document.querySelector('.booking-calendar');
+        const nextMonthButton = document.querySelector('.next-month-button');
+        const previousMonthButton = document.querySelector('.previous-month-button');
+        const clearLink = document.querySelector('.secondary-action');
+
+        const monthNames = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+        const weekdayNames = ['ma','di','wo','do','vr','za','zo'];
+
+        let visibleYear = 2026;
+        let visibleMonth = 5;
+
+        function createMonthElement(year, month) {
+            const monthDiv = document.createElement('div');
+            monthDiv.className = 'calendar-month';
+
+            const header = document.createElement('div');
+            header.className = 'calendar-header';
+            header.innerHTML = `<span>${monthNames[month]} ${year}</span>`;
+            monthDiv.appendChild(header);
+
+            const weekdayRow = document.createElement('div');
+            weekdayRow.className = 'weekday-row';
+            weekdayNames.forEach(day => {
+                const span = document.createElement('span');
+                span.textContent = day;
+                weekdayRow.appendChild(span);
+            });
+            monthDiv.appendChild(weekdayRow);
+
+            const dateGrid = document.createElement('div');
+            dateGrid.className = 'date-grid';
+
+            const firstDay = new Date(year, month, 1);
+            const startIndex = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+            for (let i = 0; i < startIndex; i += 1) {
+                const empty = document.createElement('button');
+                empty.className = 'empty';
+                empty.type = 'button';
+                empty.disabled = true;
+                dateGrid.appendChild(empty);
+            }
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            for (let day = 1; day <= daysInMonth; day += 1) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = day;
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.date-grid button.selected').forEach(el => el.classList.remove('selected'));
+                    button.classList.add('selected');
+                });
+                dateGrid.appendChild(button);
+            }
+
+            monthDiv.appendChild(dateGrid);
+            return monthDiv;
+        }
+
+        function renderCalendars() {
+            calendarContainer.innerHTML = '';
+            calendarContainer.appendChild(createMonthElement(visibleYear, visibleMonth));
+            const nextMonth = visibleMonth === 11 ? 0 : visibleMonth + 1;
+            const nextYear = visibleMonth === 11 ? visibleYear + 1 : visibleYear;
+            calendarContainer.appendChild(createMonthElement(nextYear, nextMonth));
+        }
+
+        function goToNextMonth() {
+            visibleMonth += 1;
+            if (visibleMonth > 11) {
+                visibleMonth = 0;
+                visibleYear += 1;
+            }
+            renderCalendars();
+        }
+
+        function goToPreviousMonth() {
+            visibleMonth -= 1;
+            if (visibleMonth < 0) {
+                visibleMonth = 11;
+                visibleYear -= 1;
+            }
+            renderCalendars();
+        }
+
+        function clearSelection(event) {
+            if (event) event.preventDefault();
+            document.querySelectorAll('.date-grid button.selected').forEach(el => el.classList.remove('selected'));
+        }
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        nextMonthButton.addEventListener('click', goToNextMonth);
+        previousMonthButton.addEventListener('click', goToPreviousMonth);
+        clearLink.addEventListener('click', clearSelection);
+
+        renderCalendars();
+    </script>
+</body>
+</html>
